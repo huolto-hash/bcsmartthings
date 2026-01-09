@@ -1,0 +1,29 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "bc-smart-things",
+          "appId": "1:1022468826970:android:8f9a3b41c7d4a63f373563",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "bc-smart-things",
+          "configurations": {
+            "android": "1:1022468826970:android:8f9a3b41c7d4a63f373563",
+            "ios": "1:1022468826970:ios:89dd997df7336900373563",
+            "windows": "1:1022468826970:web:77c7e6e54d1c7d8b373563"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "database": "(default)",
+    "location": "eur3",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

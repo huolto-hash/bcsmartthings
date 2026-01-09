@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Funktiot apuvälineiksi
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    
+    function isSuperAdmin() {
+      return isAuthenticated() && getUserData().role == 'superAdmin';
+    }
+    
+    function isCompanyAdmin() {
+      return isAuthenticated() && getUserData().role == 'companyAdmin';
+    }
+    
+    function isEmployee() {
+      return isAuthenticated() && getUserData().role == 'employee';
+    }
+    
+    function belongsToCompany(companyId) {
+      return isAuthenticated() && getUserData().companyId == companyId;
+    }
+    
+    // ===============================
+    // YRITYKSET (Companies)
+    // ===============================
+    match /companies/{companyId} {
+      allow read: if isAuthenticated();
+      allow write: if isSuperAdmin();
+    }
+    
+    // ===============================
+    // KÄYTTÄJÄT (Users)
+    // ===============================
+    match /users/{userId} {
+      // Käyttäjä voi lukea oman profiilinsa
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isSuperAdmin());
+      
+      // Vain super admin voi luoda uusia käyttäjiä
+      allow create: if isSuperAdmin();
+      
+      // Käyttäjä voi päivittää oman profiilinsa, super admin kaikki
+      allow update: if isSuperAdmin() || (request.auth.uid == userId && 
+        // Estä roolin muuttaminen
+        !('role' in request.resource.data) && 
+        !('companyId' in request.resource.data));
+    }
+    
+    // ===============================
+    // TYÖNTEKIJÄT (Employees)
+    // ===============================
+    match /employees/{employeeId} {
+      allow read: if isAuthenticated() && belongsToCompany(resource.data.companyId);
+      allow create, update, delete: if isAuthenticated() && (isSuperAdmin() || isCompanyAdmin());
+    }
+    
+    // ===============================
+    // LOMAKKEET (Forms)
+    // ===============================
+    match /forms/{formId} {
+      allow read: if isAuthenticated() && belongsToCompany(resource.data.companyId);
+      allow create: if isAuthenticated() && (isSuperAdmin() || isCompanyAdmin());
+      allow update, delete: if isAuthenticated() && (isSuperAdmin() || (isCompanyAdmin() && resource.data.companyId == getUserData().companyId));
+    }
+    
+    // ===============================
+    // TEHTÄVÄT (Tasks)
+    // ===============================
+    match /tasks/{taskId} {
+      allow read: if isAuthenticated() && belongsToCompany(resource.data.companyId);
+      allow create: if isAuthenticated() && (isSuperAdmin() || isCompanyAdmin() || isEmployee());
+      allow update, delete: if isAuthenticated() && (isSuperAdmin() || (isCompanyAdmin() && resource.data.companyId == getUserData().companyId) || (isEmployee() && resource.data.assigneeId == request.auth.uid));
+    }
+  }
+}

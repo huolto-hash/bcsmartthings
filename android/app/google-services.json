@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1022468826970",
+    "project_id": "bc-smart-things",
+    "storage_bucket": "bc-smart-things.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1022468826970:android:8f9a3b41c7d4a63f373563",
+        "android_client_info": {
+          "package_name": "com.example.bc_smart_things"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCytw2YKVFQW_8Mi9LNe8yCbPpn_v6mgfM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

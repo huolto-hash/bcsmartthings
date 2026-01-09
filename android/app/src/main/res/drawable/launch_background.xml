@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified from https://github.com/flutter/flutter/blob/master/dev/conductor/core/res/idevicesplashmanagertemplate_ipad/File.swift -->
+<resources>
+    <style name="LaunchTheme" @themePreview>
+        <style name="BaseTheme" parent="android:Theme.Light.NoTitleBar">
+            <item name="android:windowBackground">@color/ic_launcher_background</item>
+        </style>
+    </style>
+</resources>
