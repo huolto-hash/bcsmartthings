@@ -317,12 +317,57 @@ end;
 $$ language plpgsql security definer;
 
 -- ============================================
+-- TASKS - TEHTÄVÄT
+-- ============================================
+
+create table if not exists tasks (
+  id uuid default gen_random_uuid() primary key,
+  title text not null,
+  description text,
+  company_id uuid not null,
+  assigned_to text not null,
+  created_by uuid not null,
+  priority text default 'medium',
+  status text default 'open',
+  due_date timestamptz not null,
+  created_at timestamptz default now(),
+  completed_at timestamptz
+);
+
+alter table tasks enable row level security;
+
+-- Super admin näkee kaikki tehtävät (lista)
+create policy "Super admin näkee kaikki tehtävät" on tasks
+  for select using (
+    exists (
+      select 1 from profiles
+      where profiles.id = auth.uid()
+      and profiles.role = 'superAdmin'
+    )
+  );
+
+-- Yritys näkee omat tehtävänsä
+create policy "Yritys näkee omat tehtävänsä" on tasks
+  for all using (
+    exists (
+      select 1 from profiles
+      where profiles.id = auth.uid()
+      and (
+        profiles.role = 'superAdmin'
+        or profiles.company_id = tasks.company_id
+      )
+    )
+  );
+
+-- ============================================
 -- INDEKSIT (SUORITUSKYKY)
 -- ============================================
 
+create index if not exists idx_tasks_company on tasks(company_id);
+create index if not exists idx_tasks_status on tasks(status);
+create index if not exists idx_tasks_due_date on tasks(due_date);
 create index if not exists idx_activity_log_company on activity_log(company_id);
 create index if not exists idx_activity_log_user on activity_log(user_id);
 create index if not exists idx_activity_log_created on activity_log(created_at desc);
 create index if not exists idx_backups_company on backups(company_id);
-create index if not exists idx_tasks_company on tasks(company_id);
 create index if not exists idx_forms_company on forms(company_id);

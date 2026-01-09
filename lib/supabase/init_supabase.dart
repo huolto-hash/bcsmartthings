@@ -222,6 +222,67 @@ class SupabaseInitializer {
         // Lomake voi olla jo olemassa
       }
     }
+
+    // Luo demo-tehtäviä
+    final tasks = [
+      {
+        'id': '90eebc99-9c0b-4ef8-bb6d-6bb9bd380a88',
+        'title': 'Huoltokäynti: ABC Oy',
+        'description': 'Kylmälaitteiden vuositarkastus ABC Oy:n toimitiloissa',
+        'company_id': companyId,
+        'assigned_to': 'Teemu Työntekijä',
+        'created_by': adminId,
+        'priority': 'high',
+        'status': 'open',
+        'due_date': DateTime.now().add(const Duration(days: 3)).toIso8601String(),
+        'created_at': DateTime.now().toIso8601String(),
+      },
+      {
+        'id': 'a1eebc99-9c0b-4ef8-bb6d-6bb9bd380a99',
+        'title': 'Vikakorjaus: Kauppakeskus X',
+        'description': 'Jääkaappilaitteen korjaus pääovella',
+        'company_id': companyId,
+        'assigned_to': 'Yritys Ylläpitäjä',
+        'created_by': adminId,
+        'priority': 'high',
+        'status': 'inProgress',
+        'due_date': DateTime.now().add(const Duration(days: 1)).toIso8601String(),
+        'created_at': DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
+      },
+      {
+        'id': 'b2eebc99-9c0b-4ef8-bb6d-6bb9bd380aa0',
+        'title': 'Asiakastapaaminen: DEF Corp',
+        'description': 'Uuden huoltosopimuksen läpikäynti',
+        'company_id': companyId,
+        'assigned_to': 'Teemu Työntekijä',
+        'created_by': adminId,
+        'priority': 'medium',
+        'status': 'completed',
+        'due_date': DateTime.now().subtract(const Duration(days: 2)).toIso8601String(),
+        'completed_at': DateTime.now().subtract(const Duration(days: 2)).toIso8601String(),
+        'created_at': DateTime.now().subtract(const Duration(days: 7)).toIso8601String(),
+      },
+      {
+        'id': 'c3eebc99-9c0b-4ef8-bb6d-6bb9bd380bb1',
+        'title': 'Tarviketilaus',
+        'description': 'Tilaa jäähdytysnesteitä ja tiivisteitä',
+        'company_id': companyId,
+        'assigned_to': 'Yritys Ylläpitäjä',
+        'created_by': adminId,
+        'priority': 'low',
+        'status': 'open',
+        'due_date': DateTime.now().add(const Duration(days: 14)).toIso8601String(),
+        'created_at': DateTime.now().toIso8601String(),
+      },
+    ];
+
+    for (final task in tasks) {
+      try {
+        await supabaseService.insertDocument('tasks', task);
+      } catch (e) {
+        // Tehtävä voi olla jo olemassa
+      }
+    }
   }
 
   /// SQL-taulujen luontiin (kopioitava SQL-editoriin)

@@ -1,35 +1,45 @@
-# Flutter projekti .gitignore
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
 
-# Byproducts
-**/.pub/
-**/.packages
-build/
-*.lock
-
-# Configuration
-**/.fvm/
-**/pubspec.lock
-
-# IDE
-.idea/
-.vscode/
+# IntelliJ related
 *.iml
 *.ipr
 *.iws
+.idea/
 
-# OS
-.DS_Store
-Thumbs.db
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
 
-# Test
-coverage/
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
 
-# Web
-**/build/web/
-**/build/
-**/.dart_tool/
+# Symbolication related
+app.*.symbols
 
-# Mobile
-**/android/.gradle/
-**/ios/Pods/
-**/macos/Pods/
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
